@@ -5,13 +5,13 @@
 
 namespace Console 
 {
+	
 	// 内容的类型（决定他们的颜色等）
 	enum Type{
-		Normal = 0,
-		Success = 1,
-		Fail = 2,
-		Error = 3,
-		Attention = 4
+		Success = 0,
+		Normal = 1,
+		Attention = 2,
+		Warning = 3
 	};
 
 	// 消息长度最大值
@@ -22,15 +22,15 @@ namespace Console
 	// 消息，包含内容、状态
 	struct Msg
 	{
-		char content[msgSize]{};
-		Console::Type type = Normal;
+		Type m_type = Normal;
+		char* m_content = nullptr;
 	};
 
 	// 控制台初始化，默认为UTF8
 	void setup(unsigned codePageIdentifier = CP_UTF8);
 
 	// 检查消息是否为空
-	bool msgIsEmpty(const Console::Msg& msg);
+	bool msgIsEmpty(const Msg& msg);
 
 	// 重置之后的消息为指定颜色
 	void changeColor(Type type);
@@ -54,9 +54,8 @@ namespace Console
 	void exportErr();
 }
 
-namespace Log
-{
-	inline const Entry changeColor_undefined_message_type = {
+namespace Console::Log{
+	inline const Log::Entry changeColor_undefined_message_type = {
 		Warning,
 		"changeColor : Undefined message type"
 	};

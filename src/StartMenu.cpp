@@ -1,3 +1,4 @@
+#include "StartMenu.h"
 #include "Console.h"
 #include "Log.h"
 

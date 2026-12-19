@@ -19,13 +19,12 @@ void Console::changeColor(Console::Type type)
 		std::cout << Console::ansi::GREEN;
 		break;
 
-	case Console::Fail:
-	case Console::Error:
-		std::cout << Console::ansi::RED;
-		break;
-
 	case Console::Attention:
 		std::cout << Console::ansi::YELLOW;
+		break;
+
+	case Console::Warning:
+		std::cout << Console::ansi::RED;
 		break;
 
 	default:
@@ -109,7 +108,7 @@ INPUT_COUNT_OUT_OF_RANGE:
 	return;
 }
 
-void ask(Console::Msg msg, Console::Msg& answer)
+void Console::ask(Console::Msg msg, Console::Msg& answer)
 {
 	Log::add(Log::single_ask_begin);
 	Console::print(msg);
@@ -117,7 +116,7 @@ void ask(Console::Msg msg, Console::Msg& answer)
 	Log::add(Log::single_ask_end);
 }
 
-void ask(Console::Msg msg, Console::Msg msgList[], int len)
+void Console::ask(Console::Msg msg, Console::Msg msgList[], int len)
 {
 	Log::add(Log::multi_ask_begin);
 	Console::print(msg);
@@ -125,7 +124,7 @@ void ask(Console::Msg msg, Console::Msg msgList[], int len)
 	Log::add(Log::multi_ask_end);
 }
 
-void exportErr()
+void Console::exportErr()
 {
 	for (int i = 0;i <= Log::logPos;i++) {
 		Console::print(Log::content[i].content)

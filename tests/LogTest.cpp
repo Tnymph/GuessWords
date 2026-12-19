@@ -1,30 +1,34 @@
 #include "AllTestEntrances.h"
+#include <iostream>
 #include "Log.h"
 
-static void test_log_add(bool abortTest)
+static void test_log_add(Log& log)
 {
-	// 普通的压入
-	Log::add(Log::the_log_stack_is_full);
+	char temp[] = {'1','2','3','\0'};
+	log.add(temp, Log::Attention);
+	log.add("Execution: start", Log::Execution);
+	log.add("Execution: end", Log::Success);
+	log.add("GameDetail: tooooooooooo looooooonggg", Log::Warning);
 
-	// 自定义压入
-	Log::add({ Log::Normal,"abc?ccb!" });
-	Log::add({ Log::Success,"abc?ccb!" });
-	Log::add({ Log::Attention,"abc?ccb!" });
-	Log::add({ Log::Warning,"abc?ccb!" });
-
-	// 栈满测试
-	if (abortTest)
-		while (Log::logPos <= Log::size)
-			Log::add({ Log::Normal,"abccba" });
+	// 容量已满的情况
+	while (log.add(temp));
 }
 
-static void test_log_clear()
+static void test_log_release(Log& log)
 {
-	Log::clear();
+	for (int i = 0;i < 10000;i++) {
+		std::cout << log.release().m_content;
+	}
 }
 
-void test_log(bool abortTest)
+static void test_log_clear(Log& log)
 {
-	test_log_add(abortTest);
-	test_log_clear();
+	log.clear();
+}
+
+void test_log(Log& log)
+{
+	test_log_add(log);
+	test_log_release(log);
+	test_log_clear(log);
 }

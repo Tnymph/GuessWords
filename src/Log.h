@@ -1,46 +1,64 @@
 #pragma once
 
-// 该命名空间掌管程序的运行日志，而不是猜词时正确与否的提示 
-namespace Log
-{
-	// 调试模式
-	inline const bool debugging = true;
 
-	// 日志的状态类型
-	enum State {
-		Normal = 0,
-		Success = 1,
-		Attention = 2,
-		Warning = 3
+// 记录每条程序的运行结果，允许实时导出
+// 日志不固定起止位置，空间循环利用
+class Log {
+	// 日志开关，默认关闭
+	bool enabled = false;
+
+	// 当前记录位置、允许记录的最后位置
+	// 左闭右开，[currPos,endPos)
+	unsigned currentPos = 0;
+	unsigned endPos = 0;
+
+	// 日志容量
+	unsigned logCapacity = 200;
+	// 单条目字数上限
+	unsigned entryCapacity = 50;
+public:
+	// 条目的类型(执行成功与否)
+	enum type{
+		Success = 0,		// 成功
+		Execution = 1,		// 执行，代表无法确定动作的成功与否（例如用来表示某个动作的开始）
+		Attention = 2,		// 提示，代表可能存在风险
+		Warning = 3			// 警告，代表出现错误
 	};
 
-	// 日志格式
-	// 日志信息应当包含：运行的函数，是否错误，错误类型是什么
+	// 日志的单个条目
+	// 类型 + 内容(字符数组常量)
 	struct Entry {
-		State state = Normal;
-		const char* content = "";
+		type m_type = Execution;
+		char* m_content = nullptr;
 	};
 
-	// 每次压入新一条日志，都需要改动下一条的起始位置
-	inline const unsigned size = 2048;
-	inline Entry content[size] = {};
-	inline int logPos = 0;
-	inline bool abort = false;
+	// 只读的条目，用于预设
+	struct ROEntry {
+		type m_type = Execution;
+		const char* const m_content = "";
+	};
+private:
+	// 存放条目的数组
+	Entry* container = nullptr;
 
-	// 压入一条日志
-	// 容量不足时直接报错，中止运行
-	// 存满时的start实际等于size + 1
-	void add(Log::Entry entry);
+public:
+	// 构造函数，用于初始化一个空白的日志
+	// 允许自定义日志容量、单条目字数上限
+	Log(unsigned logCapacity = 200, unsigned entryCapacity = 50);
 
-	// 清除积压的所有日志信息
+	// 开关日志的记录模式
+	void on();
+	void off();
+
+	// 增加新的条目
+	bool add(const char* content, type type = Execution);
+
+	// 导出最老的条目
+	Entry release();
+	
+	// 全部清空
 	void clear();
-}
 
-// 所有类型的日志也都存储在这个命名空间
-namespace Log
-{
-	inline const Entry the_log_stack_is_full = {
-		Warning,
-		"The log stack is full"
-	};
-}
+	// 析构函数
+	~Log();
+};

@@ -28,6 +28,8 @@
   <ItemGroup>
     <ClInclude Include="src\Console.h" />
     <ClInclude Include="src\Log.h" />
+    <ClInclude Include="src\MyString.h" />
+    <ClInclude Include="src\StartMenu.h" />
     <ClInclude Include="tests\AllTestEntrances.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

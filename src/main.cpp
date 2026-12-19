@@ -1,7 +1,8 @@
-int startMenu();
+#include "test/AlltestEntrances"
+#include "StartMenu.h"
 
 static enum argument {
-
+	
 };
 
 int main(int argc, char* argv[]) {
@@ -9,9 +10,10 @@ int main(int argc, char* argv[]) {
 	if (argc == 1) 
 		return startMenu();
 
-	switch (argv)
-	{
-	default:
-		break;
+	// 传参则逐个参数执行
+	for (int i = 1;i <= argc;i++) {
+		if (argv[i] == "--test") {
+			
+		}
 	}
 }
