@@ -16,9 +16,10 @@ class Log {
 	unsigned logCapacity = 200;
 	// 单条目字数上限
 	unsigned entryCapacity = 50;
+
 public:
 	// 条目的类型(执行成功与否)
-	enum type{
+	enum Type{
 		Success = 0,		// 成功
 		Execution = 1,		// 执行，代表无法确定动作的成功与否（例如用来表示某个动作的开始）
 		Attention = 2,		// 提示，代表可能存在风险
@@ -28,15 +29,16 @@ public:
 	// 日志的单个条目
 	// 类型 + 内容(字符数组常量)
 	struct Entry {
-		type m_type = Execution;
+		Type m_type = Execution;
 		char* m_content = nullptr;
 	};
 
 	// 只读的条目，用于预设
 	struct ROEntry {
-		type m_type = Execution;
+		Type m_type = Execution;
 		const char* const m_content = "";
 	};
+
 private:
 	// 存放条目的数组
 	Entry* container = nullptr;
@@ -50,8 +52,13 @@ public:
 	void on();
 	void off();
 
+	// 获取日志的相关信息
+	unsigned getLogCapacity();
+	unsigned getEntryCapacity();
+
 	// 增加新的条目
-	bool add(const char* content, type type = Execution);
+	bool add(const char* content, Type type = Execution);
+	bool add(const ROEntry& entry);
 
 	// 导出最老的条目
 	Entry release();

@@ -41,9 +41,6 @@ int startMenu()
 		default:
 			goto GAME_ERROR;
 		}
-
-		if (Log::abort)
-			state = Error;
 	}
 	return 0;
 

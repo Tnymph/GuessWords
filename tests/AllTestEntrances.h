@@ -1,5 +1,5 @@
 #pragma once
 
-void test_log(bool abortTest);
+void test_log(Log& log);
 
 void test_console();

@@ -17,7 +17,9 @@ static void test_log_add(Log& log)
 static void test_log_release(Log& log)
 {
 	for (int i = 0;i < 10000;i++) {
-		std::cout << log.release().m_content;
+		char *temp = log.release().m_content;
+		if (temp != nullptr)
+			std::cout << temp;
 	}
 }
 

@@ -5,7 +5,7 @@
 
 namespace Console 
 {
-	
+	inline Log log;
 	// 内容的类型（决定他们的颜色等）
 	enum Type{
 		Success = 0,
@@ -54,45 +54,46 @@ namespace Console
 	void exportErr();
 }
 
-namespace Console::Log{
-	inline const Log::Entry changeColor_undefined_message_type = {
-		Warning,
+namespace Console::ROLogEntry
+{
+	inline const Log::ROEntry changeColor_undefined_message_type = {
+		Log::Warning,
 		"changeColor : Undefined message type"
 	};
-	inline const Entry single_print_the_message_is_empty = {
-		Attention,
+	inline const Log::ROEntry single_print_the_message_is_empty = {
+		Log::Attention,
 		"print(single): The message is empty"
 	};
-	inline const Entry single_print_the_message_is_too_large = {
-		Warning,
+	inline const Log::ROEntry single_print_the_message_is_too_large = {
+		Log::Warning,
 		"print(single): The message is too large"
 	};
-	inline const Entry multiple_print_the_message_list_is_empty = {
-		Attention,
+	inline const Log::ROEntry multiple_print_the_message_list_is_empty = {
+		Log::Attention,
 		"print(multiple): The message list is empty"
 	};
-	inline const Entry multiple_get_get_no_message = {
-		Attention,
+	inline const Log::ROEntry multiple_get_get_no_message = {
+		Log::Attention,
 		"get(multiple): Get no message"
 	};
-	inline const Entry multiple_get_too_much_input = {
-		Warning,
+	inline const Log::ROEntry multiple_get_too_much_input = {
+		Log::Warning,
 		"get(multiple): Get no message"
 	};
-	inline const Entry single_ask_begin = {
-		Normal,
+	inline const Log::ROEntry single_ask_begin = {
+		Log::Execution,
 		"ask(single): Begin"
 	};
-	inline const Entry single_ask_end = {
-		Normal,
+	inline const Log::ROEntry single_ask_end = {
+		Log::Execution,
 		"ask(single): End"
 	};
-	inline const Entry multi_ask_begin = {
-		Normal,
+	inline const Log::ROEntry multi_ask_begin = {
+		Log::Execution,
 		"ask(multi): Begin"
 	};
-	inline const Entry multi_ask_end = {
-		Normal,
+	inline const Log::ROEntry multi_ask_end = {
+		Log::Execution,
 		"ask(multi): End"
 	};
 }
