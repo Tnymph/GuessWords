@@ -3,6 +3,9 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# 项目细节文件
+/details/
+
 # User-specific files
 *.rsuser
 *.suo
