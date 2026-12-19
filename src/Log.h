@@ -48,6 +48,10 @@ public:
 	// 允许自定义日志容量、单条目字数上限
 	Log(unsigned logCapacity = 200, unsigned entryCapacity = 50);
 
+	// 去除拷贝构造和拷贝赋值
+	Log(const Log&) = delete;
+	Log& operator=(const Log&) = delete;
+
 	// 开关日志的记录模式
 	void on();
 	void off();

@@ -1,13 +1,44 @@
 #include "Console.h"
+#include <cstdlib>
+#include <limits>
 
-void Console::setup(unsigned codePageIdentifier)
+// 控制台仅绑定单个日志
+static Log* logPtr = nullptr;
+
+// 检查是否已注册有效日志指针，未初始化或传入空指针则直接终止程序
+static inline void checkSetup()
 {
-	SetConsoleOutputCP(CP_UTF8);
-	SetConsoleCP(CP_UTF8);
+	if (logPtr == nullptr) {
+		std::cerr << "Fatal: Console has no valid Log registered!\n";
+		std::abort();
+	}
+}
+
+void Console::setup(Log* log, unsigned codePageIdentifier)
+{
+	logPtr = log;
+	checkSetup();
+	SetConsoleOutputCP(codePageIdentifier);
+	SetConsoleCP(codePageIdentifier);
+
+	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+	if (hOut != INVALID_HANDLE_VALUE && hOut != nullptr) {
+		DWORD mode = 0;
+		if (GetConsoleMode(hOut, &mode)) {
+			SetConsoleMode(hOut, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+		}
+	}
+}
+
+void Console::clearup()
+{
+	std::cout << Console::ansi::RESET;
+	logPtr = nullptr;
 }
 
 void Console::changeColor(Console::Type type)
 {
+	checkSetup();
 	std::cout << Console::ansi::RESET;
 	switch (type)
 	{
@@ -29,12 +60,13 @@ void Console::changeColor(Console::Type type)
 
 	default:
 		std::cout << Console::ansi::WHITE;
-		Console::log.add(Console::ROLogEntry::changeColor_undefined_message_type);
+		logPtr->add(Console::ROLogEntry::changeColor_undefined_message_type);
 	}
 }
 
 bool Console::msgIsEmpty(const Console::Msg& msg)
 {
+	checkSetup();
 	if (msg.m_content == nullptr)
 		return true;
 	if (msg.m_content[0] == '\0')
@@ -42,93 +74,97 @@ bool Console::msgIsEmpty(const Console::Msg& msg)
 	return false;
 }
 
+void Console::print(const char* content, Console::Type type)
+{
+	checkSetup();
+	if (content == nullptr || content[0] == '\0') {
+		logPtr->add(Console::ROLogEntry::single_print_the_message_is_empty);
+		return;
+	}
+
+	Console::changeColor(type);
+	std::cout << content;
+}
+
 void Console::print(const Console::Msg& msg)
 {
-	if (msgIsEmpty(msg))
-		goto MSG_IS_EMPTY;
-
-	if (msg.m_content[Console::msgSize - 1] != '\0')
-		goto MSG_IS_TOO_LARGE;
-
-	Console::changeColor(msg.m_type);
-	for (int pos = 0;pos < Console::msgSize;pos++) {
-		char current = msg.m_content[pos];
-		if (current == '\0')
-			break;
-
-		std::cout << current;
-	}
-	return;
-
-MSG_IS_EMPTY:
-	Console::log.add(Console::ROLogEntry::single_print_the_message_is_empty);
-	return;
-
-MSG_IS_TOO_LARGE:
-	Console::log.add(Console::ROLogEntry::single_print_the_message_is_too_large);
-	return;
+	Console::print(msg.m_content, msg.m_type);
 }
 
-void Console::Print(Console::Msg msgList[]) {
-	Console::Msg msg = msgList[0];
-	if (Console::msgIsEmpty(msg))
-		goto MSG_LIST_IS_EMPTY;
-
-	while (!Console::msgIsEmpty(msg)) {
-		print(msg);
-	}
-	return;
-		
-MSG_LIST_IS_EMPTY:
-	Console::log.add(Console::ROLogEntry::multiple_print_the_message_list_is_empty);
-	return;
-}
-
-void Console::get(Msg& getMsg)
+void Console::print(const Console::Msg msgList[], int len)
 {
-	std::cin.getline(getMsg.m_content, sizeof(getMsg.m_content));
-}
-
-void Console::get(Msg msgList[], int len)
-{
-	if (len <= 0)
-		goto GET_NO_MESSAGE;
-
-	if (len >= Console::msgListMaxCount)
-		goto INPUT_COUNT_OUT_OF_RANGE;
-
-	for (int pos = 0;pos <= len;pos++) {
-		std::cin.getline(msgList[pos].m_content, sizeof(msgList[pos].m_content));
+	checkSetup();
+	if (msgList == nullptr || len <= 0 || Console::msgIsEmpty(msgList[0])) {
+		logPtr->add(Console::ROLogEntry::multiple_print_the_message_list_is_empty);
+		return;
 	}
 
-GET_NO_MESSAGE:
-	Console::log.add(Console::ROLogEntry::multiple_get_get_no_message);
-	return;
-
-INPUT_COUNT_OUT_OF_RANGE:
-	Console::log.add(Console::ROLogEntry::multiple_get_too_much_input);
-	return;
+	for (int pos = 0; pos < len && !Console::msgIsEmpty(msgList[pos]); pos++) {
+		Console::print(msgList[pos]);
+	}
 }
 
-void Console::ask(Console::Msg msg, Console::Msg& answer)
+void Console::get(Msg& getMsg, unsigned maxLen)
 {
-	Console::log.add(Console::ROLogEntry::single_ask_begin);
+	checkSetup();
+	if (getMsg.m_content == nullptr || maxLen == 0) {
+		logPtr->add(Console::ROLogEntry::get_buffer_is_null);
+		return;
+	}
+
+	if (maxLen == 1) {
+		getMsg.m_content[0] = '\0';
+		return;
+	}
+
+	std::cin.getline(getMsg.m_content, maxLen);
+	if (std::cin.fail() && !std::cin.eof()) {
+		std::cin.clear();
+		std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+		logPtr->add(Console::ROLogEntry::get_input_too_long);
+	}
+}
+
+void Console::get(Msg msgList[], int len, unsigned maxLen)
+{
+	checkSetup();
+	if (msgList == nullptr || len <= 0) {
+		logPtr->add(Console::ROLogEntry::multiple_get_get_no_message);
+		return;
+	}
+
+	if (static_cast<unsigned>(len) > Console::msgListMaxCount) {
+		logPtr->add(Console::ROLogEntry::multiple_get_too_much_input);
+		return;
+	}
+
+	for (int pos = 0; pos < len; pos++) {
+		Console::get(msgList[pos], maxLen);
+	}
+}
+
+void Console::ask(Console::Msg msg, Console::Msg& answer, unsigned maxLen)
+{
+	checkSetup();
+	logPtr->add(Console::ROLogEntry::single_ask_begin);
 	Console::print(msg);
-	Console::get(answer);
-	Console::log.add(Console::ROLogEntry::single_ask_end);
+	Console::get(answer, maxLen);
+	logPtr->add(Console::ROLogEntry::single_ask_end);
 }
 
-void Console::ask(Console::Msg msg, Console::Msg msgList[], int len)
+void Console::ask(Console::Msg msg, Console::Msg msgList[], int len, unsigned maxLen)
 {
-	Console::log.add(Console::ROLogEntry::multi_ask_begin);
+	checkSetup();
+	logPtr->add(Console::ROLogEntry::multi_ask_begin);
 	Console::print(msg);
-	Console::get(msgList, len);
-	Console::log.add(Console::ROLogEntry::multi_ask_end);
+	Console::get(msgList, len, maxLen);
+	logPtr->add(Console::ROLogEntry::multi_ask_end);
 }
 
 void Console::exportErr()
 {
-	auto logType2MsgType = [](const Log::Entry logEntry) -> Console::Msg {
+	checkSetup();
+	auto logType2MsgType = [](const Log::Entry& logEntry) -> Console::Msg {
 		Type type;
 		switch (logEntry.m_type) {
 		case Log::Success:
@@ -141,18 +177,25 @@ void Console::exportErr()
 			type = Warning;
 			break;
 		case Log::Execution:
-			type = Normal;
-			break;
 		default:
 			type = Normal;
+			break;
 		}
 		return {
 			type,
 			logEntry.m_content
 		};
 		};
-	for (int i = 0;i < log.getEntryCapacity();i++) {
-		Log::Entry tempEntry = Console::log.release();
-		Console::print(logType2MsgType(Console::log.release()));
+
+	while (true) {
+		Log::Entry tempEntry = logPtr->release();
+		if (tempEntry.m_content == nullptr)
+			break;
+		if (tempEntry.m_content[0] == '\0')
+			continue;
+
+		Console::print(logType2MsgType(tempEntry));
+		std::cout << '\n';
 	}
+	std::cout << Console::ansi::RESET;
 }

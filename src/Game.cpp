@@ -1,19 +1,9 @@
-#include "StartMenu.h"
+#include "Game.h"
 #include "Console.h"
 #include "Log.h"
 
-int startMenu()
+void game()
 {
-	// 游戏界面的状态
-	enum State {
-		Quit = 0,
-		StartMenu = 1,
-		NewGame = 2,
-		ContinueGame = 3,
-		Settings = 4,
-		Error = -1
-	};
-
 	// 默认进入初始界面
 	State state = StartMenu;
 
@@ -42,9 +32,8 @@ int startMenu()
 			goto GAME_ERROR;
 		}
 	}
-	return 0;
+	return;
 
 GAME_ERROR:
 	Console::exportErr();
-	return -1;
 }

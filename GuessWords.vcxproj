@@ -22,14 +22,13 @@
     <ClCompile Include="src\Console.cpp" />
     <ClCompile Include="src\Log.cpp" />
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\StartMenu.cpp" />
+    <ClCompile Include="src\Game.cpp" />
     <ClCompile Include="tests\LogTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Console.h" />
     <ClInclude Include="src\Log.h" />
-    <ClInclude Include="src\MyString.h" />
-    <ClInclude Include="src\StartMenu.h" />
+    <ClInclude Include="src\Game.h" />
     <ClInclude Include="tests\AllTestEntrances.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

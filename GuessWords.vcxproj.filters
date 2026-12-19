@@ -27,7 +27,7 @@
     <ClCompile Include="tests\LogTest.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\StartMenu.cpp">
+    <ClCompile Include="src\Game.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -41,10 +41,7 @@
     <ClInclude Include="tests\AllTestEntrances.h">
       <Filter>源文件</Filter>
     </ClInclude>
-    <ClInclude Include="src\MyString.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="src\StartMenu.h">
+    <ClInclude Include="src\Game.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

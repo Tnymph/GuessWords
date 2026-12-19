@@ -5,7 +5,6 @@
 
 namespace Console 
 {
-	inline Log log;
 	// 内容的类型（决定他们的颜色等）
 	enum Type{
 		Success = 0,
@@ -14,8 +13,8 @@ namespace Console
 		Warning = 3
 	};
 
-	// 消息长度最大值
-	inline const unsigned msgSize = 256;
+	// 默认单条输入缓冲区大小
+	inline const unsigned defaultInputSize = 256;
 	// 消息列表最多消息数
 	inline const unsigned msgListMaxCount = 512;
 
@@ -26,8 +25,11 @@ namespace Console
 		char* m_content = nullptr;
 	};
 
-	// 控制台初始化，默认为UTF8
-	void setup(unsigned codePageIdentifier = CP_UTF8);
+	// 控制台初始化，必须传入有效的日志指针，编码默认为UTF8
+	void setup(Log* log, unsigned codePageIdentifier = CP_UTF8);
+
+	// 控制台清理，重置终端颜色并解绑日志指针
+	void clearup();
 
 	// 检查消息是否为空
 	bool msgIsEmpty(const Msg& msg);
@@ -35,20 +37,21 @@ namespace Console
 	// 重置之后的消息为指定颜色
 	void changeColor(Type type);
 
-	// 最基本的打印，单色
+	// 最基本的打印，单色（可直接传字符串指针，或传 Msg 结构体）
+	void print(const char* content, Type type = Normal);
 	void print(const Msg& msg);
-	// 可实现多种颜色的打印，要求传入一个消息的数组
-	void Print(Msg msgList[]);
+	// 可实现多种颜色的打印，传入消息数组；触及空哨兵或到达长度 len（默认 20）即停止
+	void print(const Msg msgList[], int len = 20);
 
-	// 单纯的获取输入，要求传入单个引用作为参数
-	void get(Msg& answer);
+	// 单纯的获取输入，要求传入单个引用作为参数（maxLen 为缓冲区容量）
+	void get(Msg& answer, unsigned maxLen = defaultInputSize);
 	// 单纯获取多个输入，要求传入一个消息的数组，以及它的长度
-	void get(Msg msgList[], int len);
+	void get(Msg msgList[], int len, unsigned maxLen = defaultInputSize);
 
 	// 用于询问，直接传引用，便于获得返回值
-	void ask(Msg msg, Msg& answer);
+	void ask(Msg msg, Msg& answer, unsigned maxLen = defaultInputSize);
 	// 一问多答，要求传入一个消息的数组，以及它的长度
-	void ask(Msg msg, Msg msgList[], int len);
+	void ask(Msg msg, Msg msgList[], int len, unsigned maxLen = defaultInputSize);
 
 	// 控制台导出错误报告
 	void exportErr();
@@ -64,10 +67,6 @@ namespace Console::ROLogEntry
 		Log::Attention,
 		"print(single): The message is empty"
 	};
-	inline const Log::ROEntry single_print_the_message_is_too_large = {
-		Log::Warning,
-		"print(single): The message is too large"
-	};
 	inline const Log::ROEntry multiple_print_the_message_list_is_empty = {
 		Log::Attention,
 		"print(multiple): The message list is empty"
@@ -78,7 +77,15 @@ namespace Console::ROLogEntry
 	};
 	inline const Log::ROEntry multiple_get_too_much_input = {
 		Log::Warning,
-		"get(multiple): Get no message"
+		"get(multiple): Too much input"
+	};
+	inline const Log::ROEntry get_buffer_is_null = {
+		Log::Warning,
+		"get: Target buffer is null"
+	};
+	inline const Log::ROEntry get_input_too_long = {
+		Log::Attention,
+		"get: Input too long, truncated"
 	};
 	inline const Log::ROEntry single_ask_begin = {
 		Log::Execution,
