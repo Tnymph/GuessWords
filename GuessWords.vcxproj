@@ -23,6 +23,7 @@
     <ClCompile Include="src\Log.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Game.cpp" />
+    <ClCompile Include="tests\ConsoleTest.cpp" />
     <ClCompile Include="tests\LogTest.cpp" />
   </ItemGroup>
   <ItemGroup>

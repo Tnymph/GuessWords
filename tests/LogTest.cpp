@@ -12,6 +12,7 @@ static void test_log_add(Log* log)
 
 	// 容量已满的情况
 	while (log->add(temp));
+	log->add(temp);
 }
 
 static void test_log_release(Log* log)

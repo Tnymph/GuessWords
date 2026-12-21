@@ -3,4 +3,4 @@
 
 void test_log(Log* log);
 
-void test_console();
+void test_console(Log* log);

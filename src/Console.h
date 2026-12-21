@@ -3,6 +3,8 @@
 #include <Windows.h>
 #include "Log.h"
 
+// 控制台模块依赖日志模块
+// 初始化时必须传入日志指针，否则在调用时会报错
 namespace Console 
 {
 	// 内容的类型（决定他们的颜色等）
@@ -13,6 +15,8 @@ namespace Console
 		Warning = 3
 	};
 
+	// 默认单挑输出最大长度
+	inline const unsigned defaultOutputMsgLength = 20;
 	// 默认单条输入缓冲区大小
 	inline const unsigned defaultInputSize = 256;
 	// 消息列表最多消息数
@@ -40,18 +44,20 @@ namespace Console
 	// 最基本的打印，单色（可直接传字符串指针，或传 Msg 结构体）
 	void print(const char* content, Type type = Normal);
 	void print(const Msg& msg);
-	// 可实现多种颜色的打印，传入消息数组；触及空哨兵或到达长度 len（默认 20）即停止
-	void print(const Msg msgList[], int len = 20);
+	// 可实现多种颜色的打印，传入消息数组；触及空哨兵停止
+	// 提供了指定长度的重载
+	void print(const Msg msgList[]);
+	void print(const Msg msgList[], unsigned msgCount);
 
-	// 单纯的获取输入，要求传入单个引用作为参数（maxLen 为缓冲区容量）
-	void get(Msg& answer, unsigned maxLen = defaultInputSize);
-	// 单纯获取多个输入，要求传入一个消息的数组，以及它的长度
-	void get(Msg msgList[], int len, unsigned maxLen = defaultInputSize);
+	// 单纯的获取输入，要求传入单个字符指针作为参数（maxLen 为缓冲区容量）
+	void get(char* answer, unsigned maxLen = defaultInputSize);
+	// 单纯获取多个输入，要求传入一个消息的数组，以及它的长度，允许使用特定停止词
+	void get(char* answers[], unsigned len, const char* stopWord = "", unsigned maxLen = defaultInputSize);
 
 	// 用于询问，直接传引用，便于获得返回值
-	void ask(Msg msg, Msg& answer, unsigned maxLen = defaultInputSize);
-	// 一问多答，要求传入一个消息的数组，以及它的长度
-	void ask(Msg msg, Msg msgList[], int len, unsigned maxLen = defaultInputSize);
+	void ask(Msg msg, char* answer, unsigned maxLen = defaultInputSize);
+	// 一问多答，要求传入一个消息的数组，以及它的长度，允许使用特定停止词
+	void ask(Msg msg, char* msgList[], unsigned len, const char* stopWord = "", unsigned maxLen = defaultInputSize);
 
 	// 控制台导出错误报告
 	void exportErr();

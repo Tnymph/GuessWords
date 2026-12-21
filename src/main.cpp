@@ -3,6 +3,10 @@
 #include "AllTestEntrances.h"
 #include "Game.h"
 
+
+// 测试模式
+static bool test_mod = false;
+
 // 主日志指针
 static Log* mainLog = nullptr;
 
@@ -59,12 +63,18 @@ int main(int argc, char* argv[]) {
 	else {
 		// 传参则逐个参数匹配、执行
 		for (int i = 1;i < argc;i++) {
-			if (match(argv[i],"--test")) {
+			if (match(argv[i],"--test"))
+				test_mod = true;
+			if (test_mod && match(argv[i], "log")) 
 				test_log(mainLog);
-			}
+			if (test_mod && match(argv[i], "console")) 
+				test_console(mainLog);
 		}
 	}
 
+	// 控制台导出所有错误
+	if (test_mod)
+		Console::exportErr();
 	clearup();
 	return 0;
 }

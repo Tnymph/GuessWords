@@ -21,6 +21,7 @@ void Console::setup(Log* log, unsigned codePageIdentifier)
 	SetConsoleOutputCP(codePageIdentifier);
 	SetConsoleCP(codePageIdentifier);
 
+	// 将控制台调整为彩色
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
 	if (hOut != INVALID_HANDLE_VALUE && hOut != nullptr) {
 		DWORD mode = 0;
@@ -91,33 +92,46 @@ void Console::print(const Console::Msg& msg)
 	Console::print(msg.m_content, msg.m_type);
 }
 
-void Console::print(const Console::Msg msgList[], int len)
+void Console::print(const Console::Msg msgList[])
 {
 	checkSetup();
-	if (msgList == nullptr || len <= 0 || Console::msgIsEmpty(msgList[0])) {
+	if (msgList == nullptr || Console::msgIsEmpty(msgList[0])) {
 		logPtr->add(Console::ROLogEntry::multiple_print_the_message_list_is_empty);
 		return;
 	}
 
-	for (int pos = 0; pos < len && !Console::msgIsEmpty(msgList[pos]); pos++) {
+	for (int pos = 0; !Console::msgIsEmpty(msgList[pos]); pos++) {
 		Console::print(msgList[pos]);
 	}
 }
 
-void Console::get(Msg& getMsg, unsigned maxLen)
+void Console::print(const Console::Msg msgList[], unsigned len)
 {
 	checkSetup();
-	if (getMsg.m_content == nullptr || maxLen == 0) {
+	if (msgList == nullptr || len == 0 || Console::msgIsEmpty(msgList[0])) {
+		logPtr->add(Console::ROLogEntry::multiple_print_the_message_list_is_empty);
+		return;
+	}
+
+	for (int pos = 0; pos < len; pos++) {
+		Console::print(msgList[pos]);
+	}
+}
+
+void Console::get(char* getMsg, unsigned maxLen)
+{
+	checkSetup();
+	if (getMsg == nullptr || maxLen == 0) {
 		logPtr->add(Console::ROLogEntry::get_buffer_is_null);
 		return;
 	}
 
 	if (maxLen == 1) {
-		getMsg.m_content[0] = '\0';
+		getMsg[0] = '\0';
 		return;
 	}
 
-	std::cin.getline(getMsg.m_content, maxLen);
+	std::cin.getline(getMsg, maxLen);
 	if (std::cin.fail() && !std::cin.eof()) {
 		std::cin.clear();
 		std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
@@ -125,39 +139,39 @@ void Console::get(Msg& getMsg, unsigned maxLen)
 	}
 }
 
-void Console::get(Msg msgList[], int len, unsigned maxLen)
+void Console::get(char* answers[], unsigned len, const char* stopWord, unsigned maxLen)
 {
 	checkSetup();
-	if (msgList == nullptr || len <= 0) {
+	if (answers == nullptr || len == 0) {
 		logPtr->add(Console::ROLogEntry::multiple_get_get_no_message);
 		return;
 	}
 
-	if (static_cast<unsigned>(len) > Console::msgListMaxCount) {
+	if (len > Console::msgListMaxCount) {
 		logPtr->add(Console::ROLogEntry::multiple_get_too_much_input);
 		return;
 	}
 
 	for (int pos = 0; pos < len; pos++) {
-		Console::get(msgList[pos], maxLen);
+		Console::get(answers[pos], maxLen);
 	}
 }
 
-void Console::ask(Console::Msg msg, Console::Msg& answer, unsigned maxLen)
+void Console::ask(Console::Msg question, char* answer, unsigned maxLen)
 {
 	checkSetup();
 	logPtr->add(Console::ROLogEntry::single_ask_begin);
-	Console::print(msg);
+	Console::print(question);
 	Console::get(answer, maxLen);
 	logPtr->add(Console::ROLogEntry::single_ask_end);
 }
 
-void Console::ask(Console::Msg msg, Console::Msg msgList[], int len, unsigned maxLen)
+void Console::ask(Console::Msg question, char* answers[], unsigned len, const char* stopWord = "", unsigned maxLen)
 {
 	checkSetup();
 	logPtr->add(Console::ROLogEntry::multi_ask_begin);
-	Console::print(msg);
-	Console::get(msgList, len, maxLen);
+	Console::print(question);
+	Console::get(answers, len,stopWord, maxLen);
 	logPtr->add(Console::ROLogEntry::multi_ask_end);
 }
 
@@ -194,8 +208,8 @@ void Console::exportErr()
 		if (tempEntry.m_content[0] == '\0')
 			continue;
 
-		Console::print(logType2MsgType(tempEntry));
 		std::cout << '\n';
+		Console::print(logType2MsgType(tempEntry));
 	}
-	std::cout << Console::ansi::RESET;
+	std::cout << std::endl << Console::ansi::RESET;
 }
