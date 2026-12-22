@@ -2,6 +2,7 @@
 #include "Console.h"
 #include "AllTestEntrances.h"
 #include "Game.h"
+#include "WordTest.h"
 
 // 主日志指针
 static Log* mainLog = nullptr;
@@ -61,6 +62,7 @@ int main(int argc, char* argv[]) {
 		for (int i = 1;i < argc;i++) {
 			if (match(argv[i],"--test")) {
 				test_log(mainLog);
+				Word::test_word();
 			}
 		}
 	}
