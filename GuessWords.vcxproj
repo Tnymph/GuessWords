@@ -26,7 +26,9 @@
     <ClCompile Include="tests\LogTest.cpp" />
     <ClCompile Include="src\FileName.cpp" />
     <ClCompile Include="src\FileName1.cpp" />
+    <ClCompile Include="src\WordRound.cpp" />
     <ClCompile Include="tests\WordTest.cpp" />
+    <ClCompile Include="tests\WordRoundTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Console.h" />
@@ -34,7 +36,9 @@
     <ClInclude Include="src\Game.h" />
     <ClInclude Include="tests\AllTestEntrances.h" />
     <ClInclude Include="src\wordlib.h" />
+    <ClInclude Include="src\WordRound.h" />
     <ClInclude Include="tests\WordTest.h" />
+    <ClInclude Include="tests\WordRoundTest.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

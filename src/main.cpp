@@ -3,6 +3,7 @@
 #include "AllTestEntrances.h"
 #include "Game.h"
 #include "WordTest.h"
+#include "WordRoundTest.h"
 
 // 主日志指针
 static Log* mainLog = nullptr;
@@ -63,6 +64,7 @@ int main(int argc, char* argv[]) {
 			if (match(argv[i],"--test")) {
 				test_log(mainLog);
 				Word::test_word();
+				WordRoundTest::test_word_round();
 			}
 		}
 	}
