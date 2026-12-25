@@ -19,17 +19,17 @@ static void test_console_ask()
 {
 	char content[] = { "please input something" };
 	Console::Msg question = {
-		Console::Normal,
+		Console::Success,
 		content
 	};
-	Console::Msg answer;
-	Console::Msg answers[2]{};
+	char answer[Console::defaultInputSize];
+	char answers[Console::defaultInputSize][2]{};
 	Console::ask(question, answer);
-	print(answer);
+	Console::print(answer);
 	Console::ask(question, answer, 2);
-	print(answer);
+	Console::print(answer);
 	Console::ask(question, answers, 2);
-	print(answers);
+	Console::print(answers, 2);
 }
 
 void test_console(Log* log)

@@ -118,6 +118,19 @@ void Console::print(const Console::Msg msgList[], unsigned len)
 	}
 }
 
+void print(const char* msgList[], unsigned len)
+{
+	checkSetup();
+	if (msgList == nullptr || msgList[0] == nullptr || len == 0 || msgList[0][0] == '0') {
+		logPtr->add(Console::ROLogEntry::multiple_print_the_message_list_is_empty);
+		return;
+	}
+
+	for (int pos = 0; pos < len; pos++) {
+		Console::print(msgList[pos]);
+	}
+}
+
 void Console::get(char* getMsg, unsigned maxLen)
 {
 	checkSetup();
@@ -139,8 +152,11 @@ void Console::get(char* getMsg, unsigned maxLen)
 	}
 }
 
-void Console::get(char* answers[], unsigned len, const char* stopWord, unsigned maxLen)
+void Console::get(char* answers[], unsigned len, char stopSign, unsigned maxLen)
 {
+	// 缓冲区，每次输入时刷新
+	static char buf[defaultInputSize];
+
 	checkSetup();
 	if (answers == nullptr || len == 0) {
 		logPtr->add(Console::ROLogEntry::multiple_get_get_no_message);
@@ -153,7 +169,13 @@ void Console::get(char* answers[], unsigned len, const char* stopWord, unsigned 
 	}
 
 	for (int pos = 0; pos < len; pos++) {
-		Console::get(answers[pos], maxLen);
+		Console::get(buf, maxLen);
+		if (buf[0] == stopSign)
+			break;
+
+		std::strcpy(answers[pos], buf);
+		for (int i = 0;i < maxLen;i++)
+			buf[i] = '\0';
 	}
 }
 
@@ -166,12 +188,12 @@ void Console::ask(Console::Msg question, char* answer, unsigned maxLen)
 	logPtr->add(Console::ROLogEntry::single_ask_end);
 }
 
-void Console::ask(Console::Msg question, char* answers[], unsigned len, const char* stopWord = "", unsigned maxLen)
+void Console::ask(Console::Msg question, char* answers[], unsigned len, char stopSign, unsigned maxLen)
 {
 	checkSetup();
 	logPtr->add(Console::ROLogEntry::multi_ask_begin);
 	Console::print(question);
-	Console::get(answers, len,stopWord, maxLen);
+	Console::get(answers, len, stopSign, maxLen);
 	logPtr->add(Console::ROLogEntry::multi_ask_end);
 }
 

@@ -32,6 +32,10 @@
     <ClInclude Include="src\Game.h" />
     <ClInclude Include="tests\AllTestEntrances.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="assets\save.txt" />
+    <Text Include="assets\wordlib.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>

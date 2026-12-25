@@ -1,6 +1,6 @@
 #include "Log.h"
 #include "Console.h"
-#include "AllTestEntrances.h"
+#include "TestEntrances.h"
 #include "Game.h"
 
 

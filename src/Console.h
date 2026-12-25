@@ -48,16 +48,18 @@ namespace Console
 	// 提供了指定长度的重载
 	void print(const Msg msgList[]);
 	void print(const Msg msgList[], unsigned msgCount);
+	void print(const char* msgList[], unsigned msgCount);
 
 	// 单纯的获取输入，要求传入单个字符指针作为参数（maxLen 为缓冲区容量）
 	void get(char* answer, unsigned maxLen = defaultInputSize);
-	// 单纯获取多个输入，要求传入一个消息的数组，以及它的长度，允许使用特定停止词
-	void get(char* answers[], unsigned len, const char* stopWord = "", unsigned maxLen = defaultInputSize);
-
+	// 单纯获取多个输入，要求传入一个消息的数组，以及它的长度
+	// 每个输入之间用换行分隔；允许使用特定字符表示所有输入的结束(必须出现在行首)
+	void get(char* answers[], unsigned len, char stopSign = '\0', unsigned maxLen = defaultInputSize);
+	
 	// 用于询问，直接传引用，便于获得返回值
 	void ask(Msg msg, char* answer, unsigned maxLen = defaultInputSize);
 	// 一问多答，要求传入一个消息的数组，以及它的长度，允许使用特定停止词
-	void ask(Msg msg, char* msgList[], unsigned len, const char* stopWord = "", unsigned maxLen = defaultInputSize);
+	void ask(Msg msg, char* msgList[], unsigned len, char stopSign = '\0', unsigned maxLen = defaultInputSize);
 
 	// 控制台导出错误报告
 	void exportErr();
