@@ -1,4 +1,4 @@
-#include "AllTestEntrances.h"
+#include "TestEntrances.h"
 #include <iostream>
 #include "Log.h"
 
