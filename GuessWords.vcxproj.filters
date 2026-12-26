@@ -33,19 +33,28 @@
     <ClCompile Include="tests\ConsoleTest.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+	<ClCompile Include="src\SaveLoad.cpp">
+	  <Filter>源文件</Filter>
+	</ClCompile>
+	<ClCompile Include="tests\SaveLoadTest.cpp">
+	  <Filter>源文件</Filter>
+	</ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Console.h">
-      <Filter>源文件</Filter>
+      <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="src\Log.h">
-      <Filter>源文件</Filter>
+      <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="tests\AllTestEntrances.h">
-      <Filter>源文件</Filter>
+    <ClInclude Include="tests\TestEntrances.h">
+      <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="src\Game.h">
       <Filter>头文件</Filter>
+	</ClInclude>
+	<ClInclude Include="src\SaveLoad.h">
+	  <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
