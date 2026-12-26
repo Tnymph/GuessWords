@@ -25,12 +25,17 @@
     <ClCompile Include="src\Game.cpp" />
     <ClCompile Include="tests\ConsoleTest.cpp" />
     <ClCompile Include="tests\LogTest.cpp" />
+    <ClCompile Include="src\loadWord.cpp" />
+    <ClCompile Include="src\containsWord.cpp" />
+    <ClCompile Include="tests\WordTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Console.h" />
     <ClInclude Include="src\Log.h" />
     <ClInclude Include="src\Game.h" />
-    <ClInclude Include="tests\AllTestEntrances.h" />
+    <ClInclude Include="src\wordlib.h" />
+    <ClInclude Include="tests\TestEntrances.h" />
+    <ClInclude Include="tests\WordTest.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\save.txt" />

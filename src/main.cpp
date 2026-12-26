@@ -69,6 +69,8 @@ int main(int argc, char* argv[]) {
 				test_log(mainLog);
 			if (test_mod && match(argv[i], "console")) 
 				test_console(mainLog);
+			if (test_mod && match(argv[i], "wordlib"))
+				Word::test_word();
 		}
 	}
 
