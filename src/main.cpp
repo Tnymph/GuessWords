@@ -1,15 +1,19 @@
 #include "Log.h"
 #include "Console.h"
-#include "AllTestEntrances.h"
+#include "TestEntrances.h"
 #include "Game.h"
+
+
+// 测试模式
+static bool test_mod = false;
 
 // 主日志指针
 static Log* mainLog = nullptr;
 
-static void clearup();
+static void cleanup();
 
 // 程序初始化：创建 mainLog 并将指针注册到 Console
-static void setup(
+static void init(
 	bool enableLog = false,
 	unsigned logCapacity = 200,
 	unsigned entryCapacity = 50,
@@ -17,19 +21,19 @@ static void setup(
 )
 {
 	if (mainLog != nullptr)
-		clearup();
+		cleanup();
 
 	mainLog = new Log(logCapacity, entryCapacity);
 	if (enableLog)
 		mainLog->on();
 
-	Console::setup(mainLog, codePageIdentifier);
+	Console::init(mainLog, codePageIdentifier);
 }
 
 // 程序结束清理：清理控制台状态并释放 mainLog
-static void clearup()
+static void cleanup()
 {
-	Console::clearup();
+	Console::cleanup();
 	delete mainLog;
 	mainLog = nullptr;
 }
@@ -50,7 +54,7 @@ static bool match(const char* a, const char* b)
 }
 
 int main(int argc, char* argv[]) {
-	setup(true);
+	init(true);
 
 	// 不传参默认正常启动
 	if (argc == 1) {
@@ -59,12 +63,18 @@ int main(int argc, char* argv[]) {
 	else {
 		// 传参则逐个参数匹配、执行
 		for (int i = 1;i < argc;i++) {
-			if (match(argv[i],"--test")) {
+			if (match(argv[i],"--test"))
+				test_mod = true;
+			if (test_mod && match(argv[i], "log")) 
 				test_log(mainLog);
-			}
+			if (test_mod && match(argv[i], "console")) 
+				test_console(mainLog);
 		}
 	}
 
-	clearup();
+	// 控制台导出所有错误
+	if (test_mod)
+		Console::exportErr();
+	cleanup();
 	return 0;
 }
