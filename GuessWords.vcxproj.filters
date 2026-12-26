@@ -33,6 +33,15 @@
     <ClCompile Include="tests\ConsoleTest.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\loadWord.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\containsWord.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\WordTest.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Console.h">
@@ -41,8 +50,14 @@
     <ClInclude Include="src\Log.h">
       <Filter>源文件</Filter>
     </ClInclude>
-    <ClInclude Include="tests\AllTestEntrances.h">
-      <Filter>源文件</Filter>
+    <ClInclude Include="src\wordlib.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\TestEntrances.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\WordTest.h">
+      <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="src\Game.h">
       <Filter>头文件</Filter>
