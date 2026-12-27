@@ -13,6 +13,7 @@ namespace {
 	// 原地去掉字符串首尾空白：把有效内容搬到开头并补 '\0'，返回有效长度
 	// 有效段起点 first >= 0，从前向后搬运不会覆盖尚未读取的字符
 	unsigned trim(char* a) {
+		if (a == nullptr) return 0;
 		unsigned n = 0, first = 0;
 		while (a[n] != '\0') ++n;
 		while (first < n && isBlank(a[first])) ++first;
@@ -37,23 +38,30 @@ namespace {
 
 namespace Word {
 
-	// 读取词库并填充 words[0..count-1]，返回有效单词数；失败或超长行返回 0
-	unsigned loadWord(char words[][maxWordLen], unsigned capacity, const char* filename) {
-		std::ifstream ifile(filename);
-		if (!ifile) {
-			return 0;   // 这里只汇报失败，并不输出提示，打印交给调用方
+	// 读取词库并填充 words[0..count-1]。
+	// 成功返回读入的单词数（>= 0）；出错返回负数，实际词数 = -返回值 - 1。
+	// 出错包括：传入空指针、文件打不开、出现过超长行（超长行跳过，其余词照常读入）。
+	int loadWord(char words[][maxWordLen + 1], unsigned capacity, const char* filename) {
+		if (words == nullptr || filename == nullptr) {
+			return -1;   // 参数无效：出错且 0 个词
 		}
 
-		bool hasOverlong = false;   // 是否遇到过超过缓冲区的行
+		std::ifstream ifile(filename);
+		if (!ifile) {
+			return -1;   // 文件打不开：出错且 0 个词（不输出提示，由调用方打印）
+		}
+
+		bool hasOverlong = false;   // 是否遇到过超长行
 		unsigned count = 0;
-		char line[maxWordLen];
+		// 一行缓冲：maxWordLen 个有效字符 + 预留 32 字节给首尾空白与 "\r\n" + 结尾 '\0'
+		char line[maxWordLen + 32];
 
 		while (count < capacity) {
-			ifile.getline(line, maxWordLen);
+			ifile.getline(line, maxWordLen + 32);
+			// getline 最多取 maxWordLen + 31 个字符；若读满并置了 failbit，
+			// 说明缓冲封顶仍未遇到换行：丢弃该行剩余字符并跳过它
 
-			// getline 最多取 maxWordLen-1 个字符；若读满并置了 failbit，
-			// 说明这一行超长：丢弃该行剩余字符，跳过它，最后按错误返回 0
-			if (ifile.fail() && ifile.gcount() == maxWordLen - 1) {
+			if (ifile.fail() && ifile.gcount() == maxWordLen + 31) {
 				ifile.clear();
 				while (ifile.ignore(1024, '\n') && ifile.gcount() == 1024) {
 					ifile.clear();
@@ -67,24 +75,28 @@ namespace Word {
 
 			unsigned len = trim(line);          // 去掉首尾空白（含 Windows 的 \r）
 			if (len == 0) continue;             // 空行跳过
+
+			// 有效内容超过 maxWordLen 个字符：跳过该行并标记错误
+			if (len > maxWordLen) {
+				hasOverlong = true;
+				continue;
+			}
+
 			for (unsigned j = 0; j < len; j++) {
 				line[j] = toLower(line[j]);     // 统一转小写
 			}
 			if (containsWord(words, count, line)) continue;   // 去重
 
-			// 存入 words[count]，并补上字符串结束符
-			unsigned j = 0;
-			while (line[j] != '\0') {
+			// 存入 words[count]（每行 maxWordLen + 1 字节，可容纳 len + '\0'）
+			for (unsigned j = 0; j <= len; j++) {
 				words[count][j] = line[j];
-				j++;
 			}
-			words[count][j] = '\0';
 			count++;
 		}
 
-		// 出现超长行时按错误处理，返回 0（与打开文件失败一致）
-		if (hasOverlong) return 0;
-		return count;
+		// 出错统一用负数编码，并保留已读入的词数：实际词数 = -返回值 - 1
+		if (hasOverlong) return -(static_cast<int>(count) + 1);
+		return static_cast<int>(count);
 	}
 
 } // namespace Word
