@@ -12,16 +12,30 @@ struct GameData {
 	// 鼓励等级（单个词语猜对后/当局结束后）
 	unsigned encourageLevel = 0;
 
+
+
 	// 历史单场最多猜对词数
 	unsigned maxCorrectCount = 0;
-	// 历史最大连续猜对数（按照尝试来算）
+	// 历史最大连续猜对数（按尝试）
 	unsigned maxCombo = 0;
-	// 历史单场最大猜对比例（按照尝试算）,0-100
+	// 历史单场最大猜对比例（按尝试）,0-100
 	unsigned maxCorrectProportion = 0;
-	// 历史平均猜对比例（按尝试）
-	unsigned averageCorrectAttemptProportion = 0;
+
+	// 历史猜对单词总数（按单词）
+	unsigned totalCorrectWordCount = 0;
+	// 历史总猜测词数（按单词）
+	unsigned totalGuessWordCount = 0;
 	// 历史平均猜对比例（按单词）
 	unsigned averageCorrectWordProportion = 0;
+
+	// 历史猜对单词总数（按尝试）
+	unsigned totalCorrectAttempCount = 0;
+	// 历史总猜测词数（按尝试）
+	unsigned totalGuessAttempCount = 0;
+	// 历史平均猜对比例（按尝试）
+	unsigned averageCorrectAttemptProportion = 0;
+
+
 
 	// 当前已猜测词语总数（已经结束的词语数，包括正确与错误）
 	unsigned currentWordCount = 0;
