@@ -12,23 +12,32 @@ namespace {
 
 	// 映射表（增删字段时请与 SaveLoad.h 中的 GameData 保持同步）
 	constexpr FieldDesc fieldMap[] = {
-		{ "seed"                            ,&GameData::seed },
-		{ "maxChance"                       ,&GameData::maxChance },
-		{ "hideProportion"                  ,&GameData::hideProportion },
-		{ "encourageLevel"                  ,&GameData::encourageLevel },
+		{ "seed"                    ,&GameData::seed },
+		{ "maxChance"               ,&GameData::maxChance },
+		{ "hideProportion"          ,&GameData::hideProportion },
+		{ "encourageLevel"          ,&GameData::encourageLevel },
 
-		{ "maxCorrectCount"                 ,&GameData::maxCorrectCount },
-		{ "maxCombo"                        ,&GameData::maxCombo },
-		{ "maxCorrectProportion"            ,&GameData::maxCorrectProportion },
-		{ "averageCorrectAttemptProportion" ,&GameData::averageCorrectAttemptProportion },
-		{ "averageCorrectWordProportion"    ,&GameData::averageCorrectWordProportion },
+		{ "allPerfect"              ,&GameData::allPerfect },
+		{ "fullCombo"               ,&GameData::fullCombo },
+		{ "maxCorrectWordCount"     ,&GameData::maxCorrectWordCount },
+		{ "maxCorrectProportion"    ,&GameData::maxCorrectProportion },
+		{ "maxWordCombo"            ,&GameData::maxWordCombo },
+		{ "maxAttemptCombo"         ,&GameData::maxAttemptCombo },
 
-		{ "currentWordCount"                ,&GameData::currentWordCount },
-		{ "currentCorrectWordCount"         ,&GameData::currentCorrectWordCount },
+		{ "totalCorrectCount"       ,&GameData::totalCorrectCount },
+		{ "totalGuessWordCount"     ,&GameData::totalGuessWordCount },
+		{ "totalGuessAttemptCount"  ,&GameData::totalGuessAttemptCount },
 
-		{ "currentWordGuessCount"           ,&GameData::currentWordGuessCount },
-		{ "currentTotalGuessCount"          ,&GameData::currentTotalGuessCount },
-		{ "totalWordCount"                  ,&GameData::totalWordCount },
-		{ "currentCorrectCount"             ,&GameData::currentCorrectCount },
+		{ "lastCorrectCount"        ,&GameData::lastCorrectCount },
+		{ "lastGuessWordCount"      ,&GameData::lastGuessWordCount },
+		{ "lastGuessAttemptCount"   ,&GameData::lastGuessAttemptCount },
+
+		{ "currentTotalWordCount"   ,&GameData::currentTotalWordCount },
+		{ "currentWordCount"        ,&GameData::currentWordCount },
+		{ "currentGuessCount"       ,&GameData::currentGuessCount },
+		{ "currentCorrectCount"     ,&GameData::currentCorrectCount },
+		{ "currentWordAttemptCount" ,&GameData::currentWordAttemptCount },
+		{ "currentWordCombo"        ,&GameData::currentWordCombo },
+		{ "currentAttemptCombo"     ,&GameData::currentAttemptCombo },
 	};
 }
