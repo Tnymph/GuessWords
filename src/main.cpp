@@ -17,7 +17,7 @@ static void init(
 	bool enableLog = false,
 	unsigned logCapacity = 200,
 	unsigned entryCapacity = 50,
-	unsigned codePageIdentifier = CP_UTF8
+	unsigned codePageIdentifier = Console::defaultCodePage
 )
 {
 	if (mainLog != nullptr)

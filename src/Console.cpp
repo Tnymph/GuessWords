@@ -1,6 +1,9 @@
 #include "Console.h"
 #include <cstdlib>
 #include <limits>
+#include <iostream>
+#include <Windows.h>
+#include "Log.h"
 
 // 控制台仅绑定单个日志
 static Log* logPtr = nullptr;
