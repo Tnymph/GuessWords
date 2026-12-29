@@ -1,13 +1,14 @@
 #pragma once
-#include <iostream>
-#include <Windows.h>
-#include "Log.h"
+
 
 // 控制台模块依赖日志模块
 // 初始化时必须传入日志指针，否则在调用时会报错
 // 所有输出，结尾都必须带有哨兵，每条后面有\0；一组输出的所有条结束后，必须有nullptr或是{}(对于Msg这类结构体来说)
+class Log;
 namespace Console 
 {
+	// 默认字符编码为 UTF-8，也就是 Windows 的 65001
+	inline const unsigned defaultCodePage = 65001;
 	// 内容的类型（决定他们的颜色等）
 	enum Type{
 		Success = 0,
@@ -27,7 +28,7 @@ namespace Console
 	};
 
 	// 控制台初始化，必须传入有效的日志指针，编码默认为UTF8
-	void init(Log* log, unsigned codePageIdentifier = CP_UTF8);
+	void init(Log* log, unsigned codePageIdentifier = defaultCodePage);
 	// 控制台清理，重置终端颜色并解绑日志指针
 	void cleanup();
 

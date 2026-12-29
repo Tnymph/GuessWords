@@ -17,7 +17,7 @@ static void init(
 	bool enableLog = false,
 	unsigned logCapacity = 200,
 	unsigned entryCapacity = 50,
-	unsigned codePageIdentifier = CP_UTF8
+	unsigned codePageIdentifier = Console::defaultCodePage
 )
 {
 	if (mainLog != nullptr)
@@ -69,6 +69,8 @@ int main(int argc, char* argv[]) {
 				test_log(mainLog);
 			if (test_mod && match(argv[i], "console")) 
 				test_console(mainLog);
+			if (test_mod && match(argv[i], "wordlib"))
+				Word::test_word();
 		}
 	}
 
