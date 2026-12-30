@@ -42,13 +42,19 @@
     <ClCompile Include="tests\WordTest.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+	<ClCompile Include="src\SaveLoad.cpp">
+	  <Filter>源文件</Filter>
+	</ClCompile>
+	<ClCompile Include="tests\SaveLoadTest.cpp">
+	  <Filter>源文件</Filter>
+	</ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Console.h">
-      <Filter>源文件</Filter>
+      <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="src\Log.h">
-      <Filter>源文件</Filter>
+      <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="src\wordlib.h">
       <Filter>头文件</Filter>
@@ -61,10 +67,16 @@
     </ClInclude>
     <ClInclude Include="src\Game.h">
       <Filter>头文件</Filter>
+	</ClInclude>
+	<ClInclude Include="src\SaveLoad.h">
+	  <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="assets\save.txt">
+    <Text Include="assets\DefaultGamePattern.txt">
+      <Filter>资源文件</Filter>
+    </Text>
+    <Text Include="assets\save1.txt">
       <Filter>资源文件</Filter>
     </Text>
     <Text Include="assets\wordlib.txt">

@@ -52,5 +52,5 @@ namespace Console
 	void ask(const Msg& msg, char* answer, unsigned maxLen = defaultInputSize);
 
 	// 控制台导出错误报告
-	void exportErr();
+	void exportLog();
 }

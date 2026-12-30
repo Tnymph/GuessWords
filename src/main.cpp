@@ -54,7 +54,7 @@ static bool match(const char* a, const char* b)
 }
 
 int main(int argc, char* argv[]) {
-	init(true);
+	init(true, 200, 200);
 
 	// 不传参默认正常启动
 	if (argc == 1) {
@@ -71,12 +71,14 @@ int main(int argc, char* argv[]) {
 				test_console(mainLog);
 			if (test_mod && match(argv[i], "wordlib"))
 				Word::test_word();
+			if (test_mod && match(argv[i], "saveload"))
+				test_saveload(mainLog);
 		}
 	}
 
 	// 控制台导出所有错误
 	if (test_mod)
-		Console::exportErr();
+		Console::exportLog();
 	cleanup();
 	return 0;
 }
