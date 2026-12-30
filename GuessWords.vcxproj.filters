@@ -73,7 +73,10 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="assets\save.txt">
+    <Text Include="assets\DefaultGamePattern.txt">
+      <Filter>资源文件</Filter>
+    </Text>
+    <Text Include="assets\save1.txt">
       <Filter>资源文件</Filter>
     </Text>
     <Text Include="assets\wordlib.txt">

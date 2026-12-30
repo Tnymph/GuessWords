@@ -244,7 +244,7 @@ void Console::ask(const Console::Msg& question, char* answer, unsigned maxLen)
 	logPtr->add(ask_end);
 }
 
-void Console::exportErr()
+void Console::exportLog()
 {
 	checkInit();
 	auto logType2MsgType = [](const Log::Entry& logEntry) -> Console::Msg {

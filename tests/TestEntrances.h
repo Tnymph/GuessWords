@@ -1,9 +1,11 @@
 #pragma once
 #include "Log.h"
 
-void test_log(Log* log);
+void test_log(Log* log = nullptr);
 
-void test_console(Log* log);
+void test_console(Log* log = nullptr);
+
+void test_saveload(Log* log = nullptr, const char* savePath = nullptr, const char* loadPath = nullptr);
 
 namespace Word {
 

@@ -12,19 +12,19 @@ static void test_console_print()
 	char* contents[] = { content,content,nullptr };
 	Console::Msg msgList[] = { msg,msg,{ Console::Type::Success,cr } ,{} };
 	Console::print(msg);
-	Console::exportErr();
+	Console::exportLog();
 
 	Console::print("回车->\n",Console::Warning);
-	Console::exportErr();
+	Console::exportLog();
 
 	Console::print("\0", Console::Warning);
-	Console::exportErr();
+	Console::exportLog();
 
 	Console::print(msgList);
-	Console::exportErr();
+	Console::exportLog();
 
 	Console::print(contents, Console::Normal);
-	Console::exportErr();
+	Console::exportLog();
 }
 
 static void test_console_ask()
@@ -36,16 +36,16 @@ static void test_console_ask()
 	};
 	char answer[Console::defaultInputSize]{};
 	Console::ask(question, answer);
-	Console::exportErr();
+	Console::exportLog();
 
 	Console::print(answer);
-	Console::exportErr();
+	Console::exportLog();
 
 	Console::ask(question, answer, 2);
-	Console::exportErr();
+	Console::exportLog();
 
 	Console::print(answer);
-	Console::exportErr();
+	Console::exportLog();
 }
 
 void test_console(Log* log)

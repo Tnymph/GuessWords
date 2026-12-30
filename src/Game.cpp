@@ -35,5 +35,5 @@ void game()
 	return;
 
 GAME_ERROR:
-	Console::exportErr();
+	Console::exportLog();
 }

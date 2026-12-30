@@ -41,7 +41,8 @@
     <ClInclude Include="tests\TestEntrances.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="assets\save.txt" />
+    <Text Include="assets\DefaultGamePattern.txt" />
+    <Text Include="assets\save1.txt" />
     <Text Include="assets\wordlib.txt" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
