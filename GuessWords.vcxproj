@@ -29,6 +29,8 @@
     <ClCompile Include="src\loadWord.cpp" />
     <ClCompile Include="src\containsWord.cpp" />
     <ClCompile Include="tests\WordTest.cpp" />
+    <ClCompile Include="tests\WordRoundTest.cpp" />
+    <ClCompile Include="src\WordRound.cpp" />
     <ClCompile Include="tests\SaveLoadTest.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -36,7 +38,9 @@
     <ClInclude Include="src\Log.h" />
     <ClInclude Include="src\Game.h" />
     <ClInclude Include="src\wordlib.h" />
+    <ClInclude Include="src\WordRound.h" />
     <ClInclude Include="tests\WordTest.h" />
+    <ClInclude Include="tests\WordRoundTest.h" />
     <ClInclude Include="src\SaveLoad.h" />
     <ClInclude Include="tests\TestEntrances.h" />
   </ItemGroup>
