@@ -55,6 +55,12 @@ public:
 		char revealedLetter = '\0';
 	};
 
+	struct LetterHintResult {
+		GuessResult guess;
+		std::vector<bool> matchedPositions;	// 与合法输入等长，按位与目标词一致（忽略大小写）为 true
+		unsigned newlyRevealedCount = 0;	// 本次在原本为 '*' 的遮蔽位中直接猜中并揭露的字母数
+	};
+
 	// words 来自 Word::loadWord()。构造时会裁剪空白、转小写、过滤非法项并去重。
 	// 不传 seed 时使用随机设备产生种子；传入 seed 时可用相同种子复现出题顺序与遮罩。
 	WordRound(const char words[][Word::maxWordLen + 1], unsigned count);
@@ -66,11 +72,20 @@ public:
 	// 开始下一题；当前题尚未结束或没有剩余单词时返回 false。
 	bool nextWord();
 
+	// 跳过下一题（不计入本轮统计），用于读档续玩时对齐随机序列；当前题尚未结束或无剩余单词时返回 false。
+	bool skipWord();
+
+	// 主动放弃/跳过当前题（不计猜对），显示并返回正确答案；无进行中的题目时返回空串。
+	std::string forfeitWord();
+
 	// 玩家提前结束本轮。当前题计入出题数但不计猜对，已有统计保留。
 	void endRound();
 
 	// 提交完整单词；比较时忽略首尾空白和大小写。
 	GuessResult submitGuess(const char* guess);
+
+	// 提交完整单词并按列返回逐字母命中情况；遮蔽位命中时直接揭露，若无新命中则随机揭露 1 个兜底。
+	LetterHintResult submitGuessWithLetterHints(const char* guessInput);
 
 	const std::string& display() const noexcept;
 	const Settings& settings() const noexcept;

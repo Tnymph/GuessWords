@@ -10,24 +10,6 @@ namespace {
 			|| c == '\n' || c == '\f' || c == '\v';
 	}
 
-	// 原地去掉字符串首尾空白：把有效内容搬到开头并补 '\0'，返回有效长度
-	// 有效段起点 first >= 0，从前向后搬运不会覆盖尚未读取的字符
-	unsigned trim(char* a) {
-		if (a == nullptr) return 0;
-		unsigned n = 0, first = 0;
-		while (a[n] != '\0') ++n;
-		while (first < n && isBlank(a[first])) ++first;
-		unsigned last = n;
-		while (last > first && isBlank(a[last - 1])) --last;
-
-		unsigned len = last - first;
-		for (unsigned i = 0; i < len; i++) {
-			a[i] = a[first + i];
-		}
-		a[len] = '\0';
-		return len;
-	}
-
 	// 单个字符大写转小写，其余字符原样返回（只处理 ASCII 字母）
 	char toLower(char c) {
 		if (c >= 'A' && c <= 'Z') return c + ('a' - 'A');
@@ -37,6 +19,24 @@ namespace {
 } // namespace
 
 namespace Word {
+
+	// 原地去掉字符串首尾空白：把有效内容搬到开头并补 '\0'，返回有效长度
+	// 有效段起点 first >= 0，从前向后搬运不会覆盖尚未读取的字符
+	unsigned trim(char* str) {
+		if (str == nullptr) return 0;
+		unsigned n = 0, first = 0;
+		while (str[n] != '\0') ++n;
+		while (first < n && isBlank(str[first])) ++first;
+		unsigned last = n;
+		while (last > first && isBlank(str[last - 1])) --last;
+
+		unsigned len = last - first;
+		for (unsigned i = 0; i < len; i++) {
+			str[i] = str[first + i];
+		}
+		str[len] = '\0';
+		return len;
+	}
 
 	// 读取词库并填充 words[0..count-1]。
 	// 成功返回读入的单词数（>= 0）；出错返回负数，实际词数 = -返回值 - 1。

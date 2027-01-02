@@ -20,9 +20,16 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Console.cpp" />
+    <ClCompile Include="src\game\pages\SaveDetailPage.cpp" />
     <ClCompile Include="src\Log.cpp" />
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\Game.cpp" />
+    <ClCompile Include="src\game\Game.cpp" />
+    <ClCompile Include="src\game\pages\StartMenuPage.cpp" />
+    <ClCompile Include="src\game\pages\CreditsPage.cpp" />
+    <ClCompile Include="src\game\pages\SaveSelectingPage.cpp" />
+    <ClCompile Include="src\game\pages\GameSettingPage.cpp" />
+    <ClCompile Include="src\game\pages\GuessWordPage.cpp" />
+    <ClCompile Include="src\game\pages\GameResultPage.cpp" />
     <ClCompile Include="src\SaveLoad.cpp" />
     <ClCompile Include="tests\ConsoleTest.cpp" />
     <ClCompile Include="tests\LogTest.cpp" />
@@ -36,7 +43,8 @@
   <ItemGroup>
     <ClInclude Include="src\Console.h" />
     <ClInclude Include="src\Log.h" />
-    <ClInclude Include="src\Game.h" />
+    <ClInclude Include="src\game\Game.h" />
+    <ClInclude Include="src\game\pages\GamePages.h" />
     <ClInclude Include="src\wordlib.h" />
     <ClInclude Include="src\WordRound.h" />
     <ClInclude Include="tests\WordTest.h" />
@@ -46,7 +54,7 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\DefaultGamePattern.txt" />
-    <Text Include="assets\save1.txt" />
+    <Text Include="assets\saves\save1.txt" />
     <Text Include="assets\wordlib.txt" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

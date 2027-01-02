@@ -149,6 +149,32 @@ bool WordRound::nextWord()
 	return true;
 }
 
+bool WordRound::skipWord()
+{
+	if (phase_ != Phase::Playing || active_)
+		return false;
+	if (cursor_ >= order_.size()) {
+		phase_ = Phase::Finished;
+		return false;
+	}
+
+	++cursor_;
+	if (cursor_ >= order_.size())
+		phase_ = Phase::Finished;
+	return true;
+}
+
+std::string WordRound::forfeitWord()
+{
+	if (phase_ != Phase::Playing || !active_)
+		return std::string();
+
+	std::string answer = current_;
+	display_ = current_;
+	finishWord();
+	return answer;
+}
+
 void WordRound::makeMask()
 {
 	const unsigned length = static_cast<unsigned>(current_.size());
@@ -247,6 +273,83 @@ WordRound::GuessResult WordRound::submitGuess(const char* guessInput)
 	}
 	result.display = display_;
 	return result;
+}
+
+WordRound::LetterHintResult WordRound::submitGuessWithLetterHints(const char* guessInput)
+{
+	LetterHintResult hintResult;
+	GuessResult& result = hintResult.guess;
+	result.display = display_;
+	result.guessesUsed = guessesUsed_;
+	result.guessesLeft = active_ ? settings_.maxGuesses - guessesUsed_ : 0;
+	result.roundFinished = (phase_ == Phase::Finished);
+
+	if (phase_ != Phase::Playing || !active_)
+		return hintResult;
+
+	std::string guess;
+	if (!normalizeWord(guessInput, guess))
+		return hintResult;
+
+	// 按列记录每一位是否与目标词相同（忽略大小写）
+	hintResult.matchedPositions.resize(guess.size(), false);
+	const std::size_t commonLen = std::min(guess.size(), current_.size());
+	for (std::size_t i = 0; i < commonLen; ++i) {
+		if (guess[i] == current_[i])
+			hintResult.matchedPositions[i] = true;
+	}
+
+	++guessesUsed_;
+	++totalGuesses_;
+	result.guessesUsed = guessesUsed_;
+	result.guessesLeft = settings_.maxGuesses - guessesUsed_;
+
+	if (guess == current_) {
+		result.outcome = GuessOutcome::Correct;
+		result.wordFinished = true;
+		result.won = true;
+		++wordsWon_;
+
+		display_ = current_;
+		finishWord();
+
+		result.display = display_;
+		result.answer = current_;
+		result.roundFinished = (phase_ == Phase::Finished);
+		return hintResult;
+	}
+
+	if (guessesUsed_ >= settings_.maxGuesses) {
+		result.outcome = GuessOutcome::Exhausted;
+		result.wordFinished = true;
+
+		display_ = current_;
+		finishWord();
+
+		result.display = display_;
+		result.answer = current_;
+		result.roundFinished = (phase_ == Phase::Finished);
+		return hintResult;
+	}
+
+	result.outcome = GuessOutcome::Wrong;
+	for (std::size_t i = 0; i < commonLen; ++i) {
+		if (display_[i] == '*' && guess[i] == current_[i]) {
+			display_[i] = current_[i];
+			++hintResult.newlyRevealedCount;
+		}
+	}
+
+	// 仅在遮蔽位一个新字母都没撞出时，才随机揭露 1 个兜底
+	if (hintResult.newlyRevealedCount == 0) {
+		std::size_t position = std::string::npos;
+		if (revealOneLetter(position)) {
+			result.revealedPosition = position;
+			result.revealedLetter = display_[position];
+		}
+	}
+	result.display = display_;
+	return hintResult;
 }
 
 void WordRound::endRound()

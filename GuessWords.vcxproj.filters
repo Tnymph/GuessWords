@@ -13,6 +13,21 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="资源文件\saves">
+      <UniqueIdentifier>{9E3A1C44-5B2D-4F1E-8C77-1A4D6E8F2B55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\game">
+      <UniqueIdentifier>{3C6F1A22-9B4E-4D7A-8A11-2E5C7B9D0F11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\game\pages">
+      <UniqueIdentifier>{8A4D2F10-6C3E-4B9A-9D21-7E5F3A1B0C44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\game">
+      <UniqueIdentifier>{7D2E4B33-1A5C-4F8B-9C22-4A6D8E0F1A22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\game\pages">
+      <UniqueIdentifier>{5B7E9C21-3D4F-4A8B-8E12-6C4A2F0D9E33}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Console.cpp">
@@ -27,8 +42,26 @@
     <ClCompile Include="tests\LogTest.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\Game.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="src\game\Game.cpp">
+      <Filter>源文件\game</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\pages\StartMenuPage.cpp">
+      <Filter>源文件\game\pages</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\pages\CreditsPage.cpp">
+      <Filter>源文件\game\pages</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\pages\SaveSelectingPage.cpp">
+      <Filter>源文件\game\pages</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\pages\GameSettingPage.cpp">
+      <Filter>源文件\game\pages</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\pages\GuessWordPage.cpp">
+      <Filter>源文件\game\pages</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\pages\GameResultPage.cpp">
+      <Filter>源文件\game\pages</Filter>
     </ClCompile>
     <ClCompile Include="tests\ConsoleTest.cpp">
       <Filter>源文件</Filter>
@@ -80,6 +113,12 @@
     <ClInclude Include="src\Game.h">
       <Filter>头文件</Filter>
 	</ClInclude>
+    <ClInclude Include="src\game\Game.h">
+      <Filter>头文件\game</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\pages\GamePages.h">
+      <Filter>头文件\game\pages</Filter>
+    </ClInclude>
 	<ClInclude Include="src\SaveLoad.h">
 	  <Filter>头文件</Filter>
     </ClInclude>
@@ -88,8 +127,8 @@
     <Text Include="assets\DefaultGamePattern.txt">
       <Filter>资源文件</Filter>
     </Text>
-    <Text Include="assets\save1.txt">
-      <Filter>资源文件</Filter>
+    <Text Include="assets\saves\save1.txt">
+      <Filter>资源文件\saves</Filter>
     </Text>
     <Text Include="assets\wordlib.txt">
       <Filter>资源文件</Filter>

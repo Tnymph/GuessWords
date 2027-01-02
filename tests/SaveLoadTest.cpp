@@ -46,7 +46,7 @@ static void test_bad_file(Log* log, const char* badPath)
 	temp.logPtr = log;
 
 	// 读取不存在的文件
-	temp.savePath = "./assets/_not_exist.txt";
+	temp.savePath = "./assets/saves/_not_exist.txt";
 	temp.load();
 	Console::exportLog();
 
@@ -60,7 +60,7 @@ static void test_bad_file(Log* log, const char* badPath)
 
 void test_saveload(Log* log, const char* savePath, const char* loadPath)
 {
-	const char* tmpPath = (savePath != nullptr) ? savePath : "./assets/_test_save.txt";
+	const char* tmpPath = (savePath != nullptr) ? savePath : "./assets/saves/_test_save.txt";
 	const char* readPath = (loadPath != nullptr) ? loadPath : tmpPath;
 
 	GameData outData;
@@ -71,7 +71,7 @@ void test_saveload(Log* log, const char* savePath, const char* loadPath)
 	inData.logPtr = log;
 	test_load(inData, readPath);
 
-	test_bad_file(log, "./assets/_test_bad.txt");
+	test_bad_file(log, "./assets/saves/_test_bad.txt");
 
 	// 删除测试生成的临时存档
 	if (savePath == nullptr)
