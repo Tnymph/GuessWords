@@ -11,6 +11,17 @@ Game::PageState Game::SaveDetailPage::run(Game& game) {
 	std::cout << CLEAR_ALL << CURSOR_HIDE;
 
 	for (const auto& data : SaveLoad::fieldMap) {
+		// 判断是不是单词长度
+		if (data.value == &GameData::minWordLength)
+			continue;
+		if (data.value == &GameData::maxWordLength){
+			std::cout << std::left << std::setw(30) << "wordLength";
+			std::cout << '[' << game.m_data.minWordLength << ',' << game.m_data.maxWordLength << ']';
+			std::cout << '\n' << std::right;
+			continue;
+		}
+		
+		// 不是单词长度的情况
 		if (data.value == nullptr)
 			std::cout << BOLD_YELLOW << data.key << RESET;
 		else {
@@ -19,7 +30,7 @@ Game::PageState Game::SaveDetailPage::run(Game& game) {
 		}
 		std::cout << '\n';
 	}
-	std::cout << '\n' << GRAY << "        按任意键返回存档选择..." << RESET << '\n';
+	std::cout << GRAY << "        按任意键返回..." << RESET << '\n';
 	std::cout << CURSOR_HOME;
 	std::cout.flush();
 

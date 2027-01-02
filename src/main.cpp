@@ -47,8 +47,8 @@ static bool match(const char* a, const char* b)
 
 	// 当遇到\0或二者不相同时停下
 	while (*a != '\0' && (*a == *b)) {
-		++a;
-		++b;
+		a++;
+		b++;
 	}
 	return *a == *b;
 }

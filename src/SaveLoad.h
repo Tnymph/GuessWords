@@ -16,6 +16,8 @@ namespace SaveLoad {
 	inline const char* defaultSavePath = "./assets/saves/save1.txt";
 	// 新游戏的模板
 	inline const char* DefaultGamePattern = "./assets/DefaultGamePattern.txt";
+	// 字符串转化无符号整形（必须全部是数字）
+	bool stou(const char* str, unsigned& num);
 }
 
 struct GameData {
@@ -33,6 +35,10 @@ struct GameData {
 	unsigned hideProportion = 25;
 	// 鼓励等级（单个词语猜对后/当局结束后）0-2
 	unsigned encourageLevel = 0;
+	// 最小单词长度（1-100）
+	unsigned minWordLength = 1;
+	// 最大单词长度（1-100）
+	unsigned maxWordLength = 100;
 
 
 
@@ -111,6 +117,8 @@ namespace SaveLoad {
 		{ "maxChance"               ,&GameData::maxChance },
 		{ "hideProportion(%)"       ,&GameData::hideProportion },
 		{ "encourageLevel"          ,&GameData::encourageLevel },
+		{ "minWordLength"           ,&GameData::minWordLength },
+		{ "maxWordLength"           ,&GameData::maxWordLength },
 
 		{ "[history]"               ,nullptr },
 		{ "allPerfect"              ,&GameData::allPerfect },

@@ -51,7 +51,9 @@ Game::PageState Game::SaveSelectingPage::run(Game& game)
 	// 双区焦点状态
 	enum class FocusArea { SaveList, BottomBar };
 	FocusArea focusArea = FocusArea::SaveList;
-	unsigned focusedSave = (activeSave >= 0) ? static_cast<unsigned>(activeSave) : 0;
+	unsigned focusedSave = 0;
+	if (activeSave >= 0)
+		focusedSave = static_cast<unsigned>(activeSave);
 	unsigned focusedButton = 0;
 
 	std::cout << CLEAR_ALL << CURSOR_HIDE;
@@ -63,7 +65,7 @@ Game::PageState Game::SaveSelectingPage::run(Game& game)
 		std::cout << CLEAR_LINE << '\n';
 
 		// 上半区
-		for (unsigned i = 0; i < saveCount; ++i) {
+		for (unsigned i = 0; i < saveCount; i++) {
 			bool focused = (focusArea == FocusArea::SaveList && i == focusedSave);
 			bool active = (static_cast<int>(i) == activeSave);
 			// 如果聚焦，亮黄色并有提示
@@ -85,7 +87,7 @@ Game::PageState Game::SaveSelectingPage::run(Game& game)
 
 		// 下半区
 		std::cout << "                   ";
-		for (unsigned i = 0; i < bottomOptionCount; ++i) {
+		for (unsigned i = 0; i < bottomOptionCount; i++) {
 			bool isFocused = (focusArea == FocusArea::BottomBar && i == focusedButton);
 			if (isFocused)
 				std::cout << BOLD_YELLOW << "> " << bottomOptions[i].m_desc << RESET;
@@ -109,7 +111,7 @@ Game::PageState Game::SaveSelectingPage::run(Game& game)
 			case Keyboard::Action::Down:
 				// 下移，到底（save 3）继续向下则进入底部栏并落在“返回”键上
 				if (focusedSave + 1 < saveCount) {
-					++focusedSave;
+					focusedSave++;
 				}
 				else {
 					focusArea = FocusArea::BottomBar;

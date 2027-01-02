@@ -78,18 +78,22 @@ static bool addLog(Log* logPtr, Log::Type type, const char* content) {
 
 // 字符串转化无符号整形
 // 必须全部是数字
-static bool stou(const std::string& str, unsigned& num) {
+bool SaveLoad::stou(const char* str, unsigned& num) {
+	if (str == nullptr)
+		return false;
+
+	std::string s(str);
 	// 超过无符号的上限（十进制下十位数：4294967295），直接退出
-	if (str.size() > 10)
+	if (s.size() > 10)
 		return false;
 
 	// 找不是数字的位，找到就返回false
-	size_t notNum = str.find_first_not_of("0123456789");
-	if (notNum != std::string::npos || str == "")
+	size_t notNum = s.find_first_not_of("0123456789");
+	if (notNum != std::string::npos || s == "")
 		return false;
 
 	// 避免数字过大
-	unsigned long long rawNum = std::stoull(str);
+	unsigned long long rawNum = std::stoull(s);
 	if (rawNum > UINT_MAX)
 		return false;
 
@@ -219,7 +223,7 @@ bool GameData::load() {
 		// 等号后面的转成整形
 		std::string numString = loadLine.substr(pos + 1);
 		unsigned num = 0;
-		if (!stou(numString, num)) {
+		if (!SaveLoad::stou(numString.c_str(), num)) {
 			addLog(this->logPtr, load_unexpected_data.m_type, (load_unexpected_data.m_content + (" when loading " + key)).c_str());
 			return false;
 		}

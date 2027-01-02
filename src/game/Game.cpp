@@ -87,14 +87,19 @@ void Game::run()
 			break;
 		}
 		case PageState::NewGame: {
-			// 初始化对局，绑定存档，然后跳转到猜单词界面
-			// TODO: 重置当前对局字段并准备新局
+			// 初始化对局，重置当前对局字段，然后跳转到猜单词界面
+			m_data.currentTotalWordCount = 0;
+			m_data.currentWordCount = 0;
+			m_data.currentGuessCount = 0;
+			m_data.currentCorrectCount = 0;
+			m_data.currentWordAttemptCount = 0;
+			m_data.currentWordCombo = 0;
+			m_data.currentAttemptCombo = 0;
 			state = PageState::GuessWord;
 			break;
 		}
 		case PageState::ContinueGame: {
-			// 加载存档，然后跳转到猜单词界面
-			// TODO: 加载存档并恢复当前对局
+			// 保留当前已加载的存档进度，由 GuessWordPage 按 currentWordCount 续玩
 			state = PageState::GuessWord;
 			break;
 		}

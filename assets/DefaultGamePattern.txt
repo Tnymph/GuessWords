@@ -2,8 +2,10 @@
 [settings]
 seed=12345
 maxChance=1
-hideProportion=25
+hideProportion(%)=25
 encourageLevel=0
+minWordLength=1
+maxWordLength=100
 
 [history]
 allPerfect=0

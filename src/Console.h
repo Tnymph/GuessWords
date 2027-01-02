@@ -78,6 +78,7 @@ namespace Console::ansi
 	inline constexpr char BOLD_RED[] = "\x1b[1;31m";			// 亮红
 	inline constexpr char BOLD_GREEN[] = "\x1b[1;32m";			// 亮绿
 	inline constexpr char BOLD_YELLOW[] = "\x1b[1;33m";			// 亮黄
+	inline constexpr char BOLD_BLUE[] = "\x1b[1;34m";			// 亮蓝
 	inline constexpr char BOLD_CYAN[] = "\x1b[1;36m";			// 亮青
 	inline constexpr char BOLD_WHITE[] = "\x1b[1;37m";			// 亮白
 

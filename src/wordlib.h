@@ -25,6 +25,9 @@ namespace Word {
 	// 错误约定 : 本函数只通过返回值汇报结果，提示信息由调用方打印
 	int loadWord(char words[][maxWordLen + 1], unsigned capacity, const char* filename);
 
+	// 原地去掉 C 风格字符串首尾空白，返回有效长度（传入 nullptr 返回 0）
+	unsigned trim(char* str);
+
 	// 判断 word 是否已存在于 words[0..count-1] 中（逐字符精确比较，区分大小写）
 	// words : 已读入的单词二维数组，每行长度为 maxWordLen + 1
 	// count : 有效单词个数，只检查前 count 行，不访问未初始化的行

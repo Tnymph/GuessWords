@@ -47,7 +47,8 @@ Game::PageState Game::StartMenuPage::run(Game&)
 	"                  All Perfect？一次全猜对！",
 	R"(	       想要提建议？欢迎访问我们的仓库!
 	     https://github.com/Tnymph/GuessWords)",
-	"                      你也为单词疯狂吗？"
+	"                      你也为单词疯狂吗？",
+	"                猜词时直接回车可以跳过当前单词"
 	};
 	constexpr unsigned tipCount = sizeof(tips) / sizeof(tips[0]);
 
@@ -66,7 +67,7 @@ Game::PageState Game::StartMenuPage::run(Game&)
 		std::cout << CURSOR_HOME;
 		std::cout << BOLD_CYAN << title << RESET << '\n';
 
-		for (unsigned i = 0; i < optionCount; ++i) {
+		for (unsigned i = 0; i < optionCount; i++) {
 			// 如果是被选中的行，高亮显示，并且在选项前用'>'提示
 			if (i == selected)
 				std::cout << BOLD_YELLOW << "                        > " << options[i].m_desc << RESET << CLEAR_LINE << '\n';
