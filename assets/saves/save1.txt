@@ -1,9 +1,9 @@
 ;Note: Text in [] does not affect game loading.
 [settings]
 seed=12345
-maxChance=3
-hideProportion(%)=50
-encourageLevel=2
+maxChance=1
+hideProportion(%)=25
+encourageLevel=0
 minWordLength=1
 maxWordLength=100
 
@@ -12,8 +12,8 @@ allPerfect=0
 fullCombo=0
 maxCorrectWordCount=0
 maxCorrectProportion=0
-maxWordCombo=5
-maxAttemptCombo=5
+maxWordCombo=0
+maxAttemptCombo=0
 totalCorrectCount=0
 totalGuessWordCount=0
 totalGuessAttemptCount=0
@@ -24,10 +24,10 @@ lastGuessWordCount=0
 lastGuessAttemptCount=0
 
 [current]
-currentTotalWordCount=80
-currentWordCount=5
-currentGuessCount=9
-currentCorrectCount=5
+currentTotalWordCount=0
+currentWordCount=0
+currentGuessCount=0
+currentCorrectCount=0
 currentWordAttemptCount=0
-currentWordCombo=5
-currentAttemptCombo=1
+currentWordCombo=0
+currentAttemptCombo=0

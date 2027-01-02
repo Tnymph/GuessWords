@@ -21,4 +21,19 @@
 # 选做拓展
 保存错词并支持复习；按玩家表现调整难度或提示方式；记录多轮游戏成绩。
 
+# 运行与操作说明
+- **大小写规则**：词库读取与猜词比对均**不区分大小写**，并自动忽略首尾空白。
+- **菜单操作**：使用 `W/S/A/D` 或方向键切换选项，`Enter` 确认，`ESC` 返回/退出。
+- **猜词操作**：输入完整单词后按回车提交（猜错时历史记录中按位命中的字母会以白色高亮并在题目中直接揭露）；直接空回车跳过当前单词，输入 `q` 暂存进度并返回主菜单。
+- **Release 发行目录**：请确保 `GuessWords.exe` 与 `assets/` 目录处于同一层级（包含 `DefaultGamePattern.txt`、`wordlib.txt` 与 `saves/save1.txt`）。
+- **Debug 自检测试**（仅 `Debug` 构建保留 `tests/` 模块，`Release` 构建已剔除）：
+  ```text
+  GuessWords.exe --test wordlib
+  GuessWords.exe --test wordround
+  GuessWords.exe --test saveload
+  ```
+
 # 贡献列表
+- **李丞韵（Tnymph）**：架构 / 日志 / 控制台 / 存档 / 界面
+- **漆思禹（MrBeas66666）**：词库读取
+- **王煜锴（EGoIstiMe02）**：随机出题与猜词逻辑

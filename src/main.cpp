@@ -1,11 +1,15 @@
 #include "Log.h"
 #include "Console.h"
+#ifdef _DEBUG
 #include "TestEntrances.h"
+#endif
 #include "game/Game.h"
 
 
+#ifdef _DEBUG
 // 测试模式
 static bool test_mod = false;
+#endif
 
 // 主日志指针
 static Log* mainLog = nullptr;
@@ -38,6 +42,7 @@ static void cleanup()
 	mainLog = nullptr;
 }
 
+#ifdef _DEBUG
 // 用于判断字符串是否匹配
 // 用于主函数里命令行参数的匹配
 static bool match(const char* a, const char* b)
@@ -86,3 +91,13 @@ int main(int argc, char* argv[]) {
 	cleanup();
 	return 0;
 }
+#else
+int main() {
+	init(true, 200, 200);
+	Game game;
+	game.init(mainLog);
+	game.run();
+	cleanup();
+	return 0;
+}
+#endif
