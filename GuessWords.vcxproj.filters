@@ -42,6 +42,12 @@
     <ClCompile Include="tests\WordTest.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="tests\WordRoundTest.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\WordRound.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
 	<ClCompile Include="src\SaveLoad.cpp">
 	  <Filter>源文件</Filter>
 	</ClCompile>
@@ -63,6 +69,12 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="tests\WordTest.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\WordRound.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="tests\WordRoundTest.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="src\Game.h">

@@ -71,6 +71,8 @@ int main(int argc, char* argv[]) {
 				test_console(mainLog);
 			if (test_mod && match(argv[i], "wordlib"))
 				Word::test_word();
+			if (test_mod && match(argv[i], "wordround"))
+				WordRoundTest::test_word_round();
 			if (test_mod && match(argv[i], "saveload"))
 				test_saveload(mainLog);
 		}

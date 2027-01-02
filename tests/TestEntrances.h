@@ -14,3 +14,11 @@ namespace Word {
 	bool test_word();
 
 } // namespace Word
+
+namespace WordRoundTest {
+
+	// 随机出题与比对模块自检入口（tests/WordRoundTest.cpp 实现）
+	// 全部用例通过返回 true；有失败返回 false
+	bool test_word_round();
+
+} // namespace WordRoundTest
