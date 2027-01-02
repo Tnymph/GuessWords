@@ -60,20 +60,6 @@ namespace
 		"ask: End"
 	};
 }
-// 切换颜色用到的ansi代码
-namespace Console::ansi {
-	// 前景色
-	inline const char RESET[] = "\x1b[0m";		// 重置
-	inline const char RED[] = "\x1b[31m";		// 红
-	inline const char GREEN[] = "\x1b[32m";		// 绿
-	inline const char YELLOW[] = "\x1b[33m";	// 黄
-	inline const char CYAN[] = "\x1b[36m";		// 青
-	inline const char WHITE[] = "\x1b[37m";		// 白
-
-	// 清屏
-	inline const char CLEAR[] = "\x1b[2J\x1b[H";				// 清可见区 + 光标归位
-	inline const char CLEAR_ALL[] = "\x1b[3J\x1b[2J\x1b[H";		// 连回滚缓冲一起清
-}
 
 // 检查是否已注册有效日志指针，未初始化或传入空指针则直接终止程序
 static inline void checkInit()

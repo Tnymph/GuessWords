@@ -3,7 +3,7 @@
 seed=12345
 maxChance=1
 hideProportion=25
-encourageLevel=0
+encourageLevel=1
 
 [history]
 allPerfect=0

@@ -1,7 +1,7 @@
 #include "Log.h"
 #include "Console.h"
 #include "TestEntrances.h"
-#include "Game.h"
+#include "game/Game.h"
 
 
 // 测试模式
@@ -58,7 +58,9 @@ int main(int argc, char* argv[]) {
 
 	// 不传参默认正常启动
 	if (argc == 1) {
-		game();
+		Game game;
+		game.init(mainLog);
+		game.run();
 	}
 	else {
 		// 传参则逐个参数匹配、执行

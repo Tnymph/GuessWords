@@ -54,3 +54,38 @@ namespace Console
 	// 控制台导出错误报告
 	void exportLog();
 }
+
+// ansi转义码常量
+namespace Console::ansi
+{
+	// 样式
+	inline constexpr char RESET[] = "\x1b[0m";					// 重置所有样式与颜色
+	inline constexpr char BOLD[] = "\x1b[1m";					// 加粗 / 高亮
+	inline constexpr char DIM[] = "\x1b[2m";					// 暗淡
+	inline constexpr char UNDERLINE[] = "\x1b[4m";				// 下划线
+
+	// 前景色
+	inline constexpr char RED[] = "\x1b[31m";					// 红
+	inline constexpr char GREEN[] = "\x1b[32m";					// 绿
+	inline constexpr char YELLOW[] = "\x1b[33m";				// 黄
+	inline constexpr char BLUE[] = "\x1b[34m";					// 蓝
+	inline constexpr char MAGENTA[] = "\x1b[35m";				// 品红
+	inline constexpr char CYAN[] = "\x1b[36m";					// 青
+	inline constexpr char WHITE[] = "\x1b[37m";					// 白
+	inline constexpr char GRAY[] = "\x1b[90m";					// 深灰（提示文字）
+
+	// 组合高亮色（加粗 + 前景色）
+	inline constexpr char BOLD_RED[] = "\x1b[1;31m";			// 亮红
+	inline constexpr char BOLD_GREEN[] = "\x1b[1;32m";			// 亮绿
+	inline constexpr char BOLD_YELLOW[] = "\x1b[1;33m";			// 亮黄
+	inline constexpr char BOLD_CYAN[] = "\x1b[1;36m";			// 亮青
+	inline constexpr char BOLD_WHITE[] = "\x1b[1;37m";			// 亮白
+
+	// 光标与清屏控制
+	inline constexpr char CURSOR_HOME[] = "\x1b[H";				// 光标回到左上角
+	inline constexpr char CURSOR_HIDE[] = "\x1b[?25l";			// 隐藏光标
+	inline constexpr char CURSOR_SHOW[] = "\x1b[?25h";			// 显示光标
+	inline constexpr char CLEAR_LINE[] = "\x1b[K";				// 清除光标至行尾
+	inline constexpr char CLEAR[] = "\x1b[2J\x1b[H";			// 清可见区 + 光标归位
+	inline constexpr char CLEAR_ALL[] = "\x1b[3J\x1b[2J\x1b[H";	// 连回滚缓冲一起清
+}

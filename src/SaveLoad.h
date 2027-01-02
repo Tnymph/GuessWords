@@ -13,7 +13,7 @@ class Log;
 
 namespace SaveLoad {
 	// 默认存档地址
-	inline const char* defaultSavePath = "./assets/save1.txt";
+	inline const char* defaultSavePath = "./assets/saves/save1.txt";
 	// 新游戏的模板
 	inline const char* DefaultGamePattern = "./assets/DefaultGamePattern.txt";
 }
@@ -109,7 +109,7 @@ namespace SaveLoad {
 		{ "[settings]"              ,nullptr },
 		{ "seed"                    ,&GameData::seed },
 		{ "maxChance"               ,&GameData::maxChance },
-		{ "hideProportion"          ,&GameData::hideProportion },
+		{ "hideProportion(%)"       ,&GameData::hideProportion },
 		{ "encourageLevel"          ,&GameData::encourageLevel },
 
 		{ "[history]"               ,nullptr },
